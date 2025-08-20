@@ -8,9 +8,7 @@
 import Foundation
 
 public final class UserDefaultsManager: StorageService {
-    public static let shared = UserDefaultsManager()
-
-    private init() {}
+    public init() {}
 
     // MARK: - Codable Objects
     public func save<T: Codable>(_ item: T, forKey key: String) async throws {

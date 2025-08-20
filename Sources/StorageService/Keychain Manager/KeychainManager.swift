@@ -9,9 +9,7 @@ import Foundation
 import Security
 
 public final class KeychainManager: StorageService {
-    public static let shared = KeychainManager()
-
-    private init() {}
+    public init() {}
 
     public func save<T>(_ item: T, forKey key: String) async throws where T: Decodable & Encodable {
         let service: String = Bundle.main.bundleIdentifier ?? "DefaultService"
