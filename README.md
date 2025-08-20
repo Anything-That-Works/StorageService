@@ -47,12 +47,12 @@ public protocol StorageService: AnyObject, Sendable {
 
 ### `UserDefaultsManager`
 
-A singleton manager for `UserDefaults`.
+A manager for `UserDefaults`.
 
 ```swift
 import StorageService
 
-let userDefaultsManager = UserDefaultsManager.shared
+let userDefaultsManager = UserDefaultsManager()
 
 // Save a Codable object
 let user = User(name: "Promal", id: 123)
@@ -91,12 +91,12 @@ let loadedSettings: AppSettings = try await fileStorageManager.load(AppSettings.
 
 ### `KeychainManager`
 
-A singleton manager for secure `Keychain` storage.
+A manager for secure `Keychain` storage.
 
 ```swift
 import StorageService
 
-let keychainManager = KeychainManager.shared
+let keychainManager = KeychainManager()
 
 // Save a sensitive string
 try await keychainManager.save("secret_token", forKey: "authToken")
@@ -111,6 +111,7 @@ Each storage manager has its own error type (`UserDefaultsError`, `StorageError`
 
 ```swift
 do {
+    let userDefaultsManager = UserDefaultsManager()
     let user: User = try await userDefaultsManager.load(User.self, forKey: "nonExistentUser")
 } catch {
     if let storageError = error as? UserDefaultsError, storageError == .itemNotFound {
@@ -120,6 +121,7 @@ do {
     }
 }
 ```
+
 
 ## License
 
