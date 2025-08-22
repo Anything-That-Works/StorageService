@@ -12,28 +12,32 @@ public final class FileStorageManager: StorageService {
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
 
-    public init(directory: URL? = nil) throws {
+    public init(directory: URL? = nil) {
         if let directory = directory {
-            self.storageDirectory = directory
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+
+            do {
+                try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+                self.storageDirectory = directory
+            } catch {
+                print(error)
+                self.storageDirectory = FileManager.default.temporaryDirectory
+            }
+
         } else {
-            self.storageDirectory = try FileManager.default.url(
+            self.storageDirectory = FileManager.default.urls(
                 for: .documentDirectory,
-                in: .userDomainMask,
-                appropriateFor: nil,
-                create: false
-            )
+                in: .userDomainMask
+            ).first ?? FileManager.default.temporaryDirectory
         }
     }
 
-    public convenience init(for searchPath: FileManager.SearchPathDirectory) throws {
-        let directory = try FileManager.default.url(
+    public convenience init(for searchPath: FileManager.SearchPathDirectory) {
+        let directory = FileManager.default.urls(
             for: searchPath,
-            in: .userDomainMask,
-            appropriateFor: nil,
-            create: false
-        )
-        try self.init(directory: directory)
+            in: .userDomainMask
+        ).first ?? FileManager.default.temporaryDirectory
+
+        self.init(directory: directory)
     }
 
     public func save<T: Codable>(_ item: T, forKey key: String) async throws {
