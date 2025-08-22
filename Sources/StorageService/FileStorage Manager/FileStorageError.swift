@@ -1,5 +1,5 @@
 //
-//  StorageError.swift
+//  FileStorageError.swift
 //  StorageService
 //
 //  Created by Promal on 21/8/25.
@@ -7,13 +7,13 @@
 
 import Foundation
 // MARK: - Storage Errors
-public enum StorageError: Error, LocalizedError {
+public enum FileStorageError: Error, LocalizedError {
     case saveFailed(underlying: Error)
     case loadFailed(underlying: Error)
     case deleteFailed(underlying: Error)
     case deleteAllFailed(underlying: Error)
     case itemNotFound(key: String)
-
+    
     public var errorDescription: String? {
         switch self {
         case .saveFailed(let error):
