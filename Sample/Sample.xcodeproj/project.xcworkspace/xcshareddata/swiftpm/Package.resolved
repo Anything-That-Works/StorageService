@@ -1,0 +1,15 @@
+{
+  "originHash" : "35832bb5e4adc48d80c27fdae27cf12d5cdcf070709ba38f126a682483b39696",
+  "pins" : [
+    {
+      "identity" : "storageservice",
+      "kind" : "remoteSourceControl",
+      "location" : "git@github.com:Anything-That-Works/StorageService.git",
+      "state" : {
+        "branch" : "main",
+        "revision" : "af225672b8941d5d3e3c57a04a62deb4b11c4841"
+      }
+    }
+  ],
+  "version" : 3
+}

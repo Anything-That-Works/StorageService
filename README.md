@@ -6,14 +6,15 @@ A Swift package for easy and consistent data storage in iOS applications.
 
 ## Features
 
-- **Protocol-Oriented Design**: Conforms to a `StorageService` protocol for consistent API.
+- **Protocol-Oriented Design**: Conforms to a `StorageService` protocol for a consistent API.
 - **Multiple Storage Options**:
     - `UserDefaultsManager`: For storing simple, non-sensitive data.
     - `FileStorageManager`: For storing `Codable` objects as JSON files.
     - `KeychainManager`: For securely storing sensitive data like credentials or tokens.
 - **Asynchronous API**: Modern `async/await` syntax for non-blocking operations.
-- **Type-Safe**: Leverages Swift's type system to ensure data integrity.
+- **Type-Safe**: Leverages Swift’s type system to ensure data integrity.
 - **Easy Error Handling**: Custom error types for each storage mechanism.
+- **Sample App**: Includes a sample app to demonstrate the usage of the `StorageService` package.
 
 ## Requirements
 
@@ -25,7 +26,7 @@ A Swift package for easy and consistent data storage in iOS applications.
 You can add `StorageService` to your Xcode project using Swift Package Manager.
 
 1. In Xcode, open your project and navigate to **File > Add Packages...**
-2. In the "Search or Enter Package URL" field, enter the repository URL: `https://github.com/promal/StorageService` (replace with your actual URL).
+2. In the "Search or Enter Package URL" field, enter the repository URL: `https://github.com/promal/StorageService`
 3. For the "Dependency Rule", select the version you want to use.
 4. Click "Add Package" and select the `StorageService` target.
 
@@ -107,7 +108,7 @@ let authToken: String = try await keychainManager.load(String.self, forKey: "aut
 
 ## Error Handling
 
-Each storage manager has its own error type (`UserDefaultsError`, `StorageError`, `KeychainError`) to provide detailed information about what went wrong.
+Each storage manager has its own error type (`UserDefaultsError`, `FileStorageError`, `KeychainError`) to provide detailed information about what went wrong.
 
 ```swift
 do {
@@ -122,6 +123,15 @@ do {
 }
 ```
 
+## Sample App
+
+The project includes a sample app that demonstrates how to use the `StorageService` package. To run the sample app, open the `Package.swift` file in Xcode and run the `Sample` scheme.
+
+The sample app showcases the following:
+
+- **Saving and loading data**: Demonstrates how to save and load data using the different storage managers.
+- **Error handling**: Shows how to handle errors that may occur during storage operations.
+- **SwiftUI integration**: Provides an example of how to integrate `StorageService` with a SwiftUI app.
 
 ## License
 

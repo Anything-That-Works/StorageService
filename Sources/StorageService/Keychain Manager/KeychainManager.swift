@@ -163,18 +163,12 @@ public final class KeychainManager: StorageService {
     }
 }
 
-// MARK: - Secure Enclave Helpers (Simplified Approach)
 private extension KeychainManager {
-
-    /// Returns a consistent master key derived from a stored seed
     func masterEnclaveKey() throws -> SecureEnclave.P256.KeyAgreement.PrivateKey {
-        // Check if Secure Enclave is available
         guard SecureEnclave.isAvailable else {
             throw KeychainError.secureEnclaveNotAvailable
         }
 
-        // Each call creates a new key, but we'll derive consistent symmetric keys
-        // from a stored master seed instead
         return try SecureEnclave.P256.KeyAgreement.PrivateKey()
     }
 
@@ -190,7 +184,6 @@ private extension KeychainManager {
         return try ChaChaPoly.open(sealedBox, using: symmetricKey)
     }
 
-    /// Gets or creates a master seed, then derives symmetric key for the specific data key
     private func getMasterSymmetricKey(for key: String) throws -> SymmetricKey {
         let masterSeed = try getOrCreateMasterSeed()
 
@@ -205,11 +198,9 @@ private extension KeychainManager {
         )
     }
 
-    /// Gets or creates a master seed stored securely in Keychain
     private func getOrCreateMasterSeed() throws -> Data {
         let seedKey = "master_seed_\(service)"
 
-        // Try to load existing seed
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: "\(service)_enclave",
@@ -225,16 +216,13 @@ private extension KeychainManager {
             return seedData
         }
 
-        // Create new seed if none exists
         return try createAndStoreMasterSeed(seedKey: seedKey)
     }
 
     private func createAndStoreMasterSeed(seedKey: String) throws -> Data {
-        // Generate random seed using Secure Enclave
         let tempKey = try SecureEnclave.P256.KeyAgreement.PrivateKey()
-        let seedData = tempKey.publicKey.rawRepresentation // Use public key as seed
+        let seedData = tempKey.publicKey.rawRepresentation
 
-        // Create access control for biometric protection
         let accessControl = SecAccessControlCreateWithFlags(
             kCFAllocatorDefault,
             kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
@@ -246,7 +234,6 @@ private extension KeychainManager {
             throw KeychainError.accessControlCreationFailed
         }
 
-        // Store seed in Keychain with biometric protection
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: "\(service)_enclave",
