@@ -7,6 +7,19 @@
 
 import Foundation
 
+/// A `StorageService` implementation that uses `UserDefaults`
+/// for lightweight, key-value storage of `Codable` items.
+///
+/// Best suited for non-sensitive data like user preferences,
+/// app settings, or cached values.
+///
+/// Example:
+/// ```swift
+/// struct Settings: Codable { var darkMode: Bool }
+/// let storage = UserDefaultsManager()
+/// try await storage.save(Settings(darkMode: true), forKey: "settings")
+/// let settings = try await storage.load(Settings.self, forKey: "settings")
+/// ```
 public final class UserDefaultsManager: StorageService {
     public init() {}
     
