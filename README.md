@@ -92,7 +92,7 @@ let loadedSettings: AppSettings = try await fileStorageManager.load(AppSettings.
 
 ### `KeychainManager`
 
-A manager for secure `Keychain` storage.
+A manager for secure `Keychain` storage. Optionally items can be protected with Secure Enclave
 
 ```swift
 import StorageService
